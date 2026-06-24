@@ -2,6 +2,11 @@ import { NavLink } from 'react-router-dom';
 
 const navItems = [
   {
+    to: '/compare',
+    title: '方案对比',
+    desc: '并排演示 + 源码 + 对比表',
+  },
+  {
     to: '/event-source',
     title: '原生 EventSource',
     desc: 'EventSource + SSEClient',
@@ -20,7 +25,7 @@ export default function Sidebar() {
         <div className='brand-logo'>SB</div>
         <div>
           <div className='brand-name'>StreamBench</div>
-          <div className='brand-sub'>SSE 测试台</div>
+          <div className='brand-sub'>SSE 方案对比</div>
         </div>
       </div>
 
@@ -42,7 +47,7 @@ export default function Sidebar() {
       <div className='sidebar-footer'>
         后端 Express 接 DeepSeek
         <br />
-        两种 SSE 方案对比测试
+        两种 SSE 封装对比学习
       </div>
     </aside>
   );

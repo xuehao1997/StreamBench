@@ -1,3 +1,5 @@
+import './loadEnv.js';
+
 // DeepSeek 接入配置，全部来自环境变量（见 server/.env，参考 server/.env.example）。
 // 密钥不设默认值，避免明文写进代码被提交泄露。
 export const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;

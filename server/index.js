@@ -1,6 +1,7 @@
+import './loadEnv.js';
 import express from 'express';
 import cors from 'cors';
-import { PORT } from './config.js';
+import { PORT, DEEPSEEK_API_KEY } from './config.js';
 import { streamDeepSeekToSSE } from './deepseek.js';
 
 const app = express();
@@ -63,5 +64,14 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.listen(PORT, () => {
+  const keyHint = DEEPSEEK_API_KEY
+    ? `sk-...${DEEPSEEK_API_KEY.slice(-4)}`
+    : '（未配置）';
   console.log(`[StreamBench] server listening on http://localhost:${PORT}`);
+  console.log(`[StreamBench] DEEPSEEK_API_KEY: ${keyHint}`);
+  if (!DEEPSEEK_API_KEY) {
+    console.error(
+      '[StreamBench] 请在 server/.env 中设置 DEEPSEEK_API_KEY 后重启后端',
+    );
+  }
 });

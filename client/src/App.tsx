@@ -5,7 +5,9 @@ export default function App() {
   return (
     <div className='app'>
       <Sidebar />
-      <Outlet />
+      <main className='main-content'>
+        <Outlet />
+      </main>
     </div>
   );
 }
